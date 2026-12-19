@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>{{ piece.nom }}</h1>
+<h2>Interventions qui l'ont utilisée</h2>
+<ul>
+{% for i in piece.interventions %}
+    <li>{{ i.description }} ({{ i.statut }}), machine
+        <a href="{{ path('machines_show', {id: i.machine.id}) }}">{{ i.machine.serie }}</a></li>
+{% else %}
+    <li>Aucune intervention.</li>
+{% endfor %}
+</ul>
+<a href="{{ path('pieces_index') }}">Toutes les pièces</a>
+{% endblock %}

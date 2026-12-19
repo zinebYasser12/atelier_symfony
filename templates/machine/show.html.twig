@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Machine {{ machine.serie }}</h1>
+<p>{{ machine.marque }}, confiée par
+    <a href="{{ path('personnes_show', {id: machine.personne.id}) }}">{{ machine.personne.nom }}</a>.</p>
+<h2>Interventions</h2>
+<ul>
+{% for i in machine.interventions %}
+    <li><a href="{{ path('interventions_show', {id: i.id}) }}">{{ i.description }}</a>
+        ({{ i.statut }}), déposée le {{ i.dateDepot|date('d/m/Y') }}</li>
+{% endfor %}
+</ul>
+<a href="{{ path('machines_index') }}">Toutes les machines</a>
+{% endblock %}

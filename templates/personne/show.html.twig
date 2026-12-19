@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>{{ personne.nom }}</h1>
+<p>Téléphone : {{ personne.telephone }}</p>
+{% for machine in personne.machines %}
+    <h2><a href="{{ path('machines_show', {id: machine.id}) }}">{{ machine.serie }}</a> ({{ machine.marque }})</h2>
+    <ul>
+    {% for i in machine.interventions %}
+        <li>{{ i.description }} ({{ i.statut }})</li>
+    {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}

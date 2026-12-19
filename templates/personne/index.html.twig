@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Les personnes</h1>
+<ul>
+{% for personne in personnes %}
+    <li><a href="{{ path('personnes_show', {id: personne.id}) }}">{{ personne.nom }}</a>,
+        {{ personne.telephone }} : {{ personne.machines|length }} machine(s)</li>
+{% endfor %}
+</ul>
+{% endblock %}

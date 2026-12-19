@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Connexion</h1>
+<form method="post">
+    <p><label for="username">Adresse e-mail</label>
+        <input type="email" id="username" name="_username" value="{{ last_username }}" required></p>
+    <p><label for="password">Mot de passe</label>
+        <input type="password" id="password" name="_password" required></p>
+    {% if error %}
+        <p class="erreur">
+            {{ error.messageKey == 'Invalid credentials.'
+                ? 'Adresse ou mot de passe incorrect.'
+                : error.messageKey|trans(error.messageData, 'security') }}
+        </p>
+    {% endif %}
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+    <button>Se connecter</button>
+</form>
+{% endblock %}

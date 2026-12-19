@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Intervention {{ intervention.id }}</h1>
+<p>Machine <a href="{{ path('machines_show', {id: intervention.machine.id}) }}">{{ intervention.machine.serie }}</a>
+    : {{ intervention.description }}, déposée le {{ intervention.dateDepot|date('d/m/Y') }}</p>
+<p>Statut : {{ intervention.statut }}</p>
+<p>Pièces : {{ intervention.pieces|map(p => p.nom)|join(', ') ?: 'aucune' }}</p>
+
+{% if is_granted('INTERVENTION_CLOTURER', intervention) %}
+    <form method="post" action="{{ path('interventions_cloturer', {id: intervention.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('cloturer') }}">
+        <button>Clôturer l'intervention</button>
+    </form>
+{% endif %}
+
+<p><a href="{{ lienSuivi }}">Lien de suivi pour le propriétaire</a></p>
+{% endblock %}

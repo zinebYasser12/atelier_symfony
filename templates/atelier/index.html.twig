@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>L'atelier</h1>
+<p>Bonjour {{ app.user.userIdentifier }}.</p>
+<ul>
+    <li>Interventions ouvertes : {{ ouvertes }}</li>
+    <li>Pièces jamais utilisées : {{ jamaisUtilisees }}</li>
+</ul>
+{% endblock %}

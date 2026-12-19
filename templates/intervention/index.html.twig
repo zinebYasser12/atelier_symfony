@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Interventions ouvertes</h1>
+<form method="get" action="{{ path('interventions_index') }}">
+    <label for="q">Rechercher une panne</label>
+    <input type="text" id="q" name="q" value="{{ mot }}">
+    <p><button>Rechercher</button></p>
+</form>
+<ul>
+{% for i in interventions %}
+    <li><a href="{{ path('interventions_show', {id: i.id}) }}">{{ i.machine.serie }}</a>
+        : {{ i.description }} ({{ i.statut }})</li>
+{% else %}
+    <li>Aucune intervention ouverte.</li>
+{% endfor %}
+</ul>
+{% endblock %}
